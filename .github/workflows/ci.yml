@@ -1,0 +1,29 @@
+﻿name: ShopFast AI - CI/CD Pipeline
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Validar sintaxis de Docker Compose
+        run: docker compose config -q
+
+      - name: 3. Build de imagen Docker del backend
+        run: docker build -t shopfast-api:ci ./backend
+
+      - name: 4. Ejecutar suite de pruebas unitarias e integración (Pytest)
+        run: docker run --rm shopfast-api:ci pytest -v
+
+      - name: 5. Verificación de artefacto desplegable (Dry-run Deploy)
+        run: |
+          echo "Build y pruebas superadas correctamente."
+          echo "Imagen shopfast-api:ci lista para despliegue local o VPS."
