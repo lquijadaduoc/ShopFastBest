@@ -1,0 +1,37 @@
+LABORATORIO 3.3.2 — SHOPFAST (ITY1102)
+
+PAQUETE COMPLETO PARA REALIZAR EL TALLER EN COMPUTADOR LOCAL
+
+CONTENIDO:
+- Guia_Laboratorio_3_3_2.docx: instrucciones paso a paso.
+- docker-compose.yml: arranque de los contenedores.
+- backend/: API REST FastAPI + SVD de Surprise + entrenador.
+- frontend/: interfaz web local con Nginx, HTML, CSS y JavaScript.
+- data/: events.csv, events_preprocessed.csv, products.csv.
+- notebooks/: 4 notebooks originales del proyecto.
+- artifacts/: directorio para guardar el modelo entrenado.
+- scripts/: prueba integral del servicio.
+- tests/: pruebas automatizadas unitarias.
+- README.md y VALIDACION_DOCENTE.md: instrucciones y lista de verificación.
+
+PARA INICIAR (requiere Docker Desktop/Engine y Docker Compose v2):
+1. Descomprimir el ZIP.
+2. Abrir una terminal dentro de la carpeta LAB_3_3_2_ShopFast.
+3. Comprobar: docker compose config
+4. Entrenar el modelo (primera vez):
+   docker compose --profile train run --build --rm trainer
+5. Iniciar interfaz y API:
+   docker compose up --build -d
+6. Abrir en navegador: http://localhost:8080
+   Documentación API: http://localhost:8080/api/docs
+7. Al terminar: docker compose down
+
+ATENCIÓN:
+- El modelo svd_model.pkl NO está preentrenado dentro del ZIP. El PASO 4
+  lo crea con el dataset completo y los parámetros del notebook de entrenamiento.
+- La primera instalación descarga imágenes y dependencias con Internet.
+  Una vez instaladas, el motor funciona completamente en local.
+- No requiere AWS ni claves API.
+- Consultar VALIDACION_DOCENTE.md antes de utilizarlo en clase.
+- Pruebas parciales de la API y la lógica: verificadas; validación Docker +
+  modelo Surprise real debe hacerse en un computador con Docker instalado.

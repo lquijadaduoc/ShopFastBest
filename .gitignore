@@ -1,0 +1,5 @@
+artifacts/*.pkl
+data/*.csv
+data/*.xlsx
+__pycache__/
+.pytest_cache/
